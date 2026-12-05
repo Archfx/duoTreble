@@ -13,6 +13,8 @@ import me.phh.treble.app.WirelessPenChargerBroadcastReceiver
 import android.os.ServiceManager
 import android.os.RemoteException
 import android.os.SystemProperties
+import android.os.Handler
+import android.os.Looper
 import androidx.preference.SwitchPreference
 import android.os.BatteryManager;
 import android.widget.Toast;
@@ -89,7 +91,10 @@ object Duo: EntryStartup {
                 }
 
                 if(chargeWhenPluggedIn){
-                    Toast.makeText(this.ctxt, "Pen will not charge while charge with device option is enabled!", Toast.LENGTH_SHORT)
+                    val c = this.ctxt
+                    Handler(Looper.getMainLooper()).post {
+                        Toast.makeText(c, "Pen will not charge while charge with device option is enabled!", Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
 
